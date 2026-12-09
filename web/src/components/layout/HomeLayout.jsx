@@ -1,5 +1,6 @@
 import Divider from "@mui/material/Divider";
 import HomeDipendente from "./dipendentiLayout/HomeDipendente";
+import HomeReferente from "./referentiLayout/HomeReferente";
 
 import { getDatiToken } from "../../utils/token";
 
@@ -27,12 +28,7 @@ function HomeLayout() {
       <Divider />
       <div className="mt-4">
         {utenteToken?.ruolo === "Dipendente" && <HomeDipendente />}
-        {utenteToken?.ruolo === "Referente" && (
-          <p className="text-[#F6F4F3]/80">
-            Benvenuto nell&apos;area Referente Academy. Usa il menu a sinistra
-            per gestire catalogo corsi, assegnazioni, dipendenti e statistiche.
-          </p>
-        )}
+        {utenteToken?.ruolo === "Referente" && <HomeReferente />}
       </div>
     </>
   );
