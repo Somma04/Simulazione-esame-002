@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:3000/api
+
+@token = {{login.response.body.token}}
+
+// ===============================================================
+// POST: Registrazione di un utente
+// ===============================================================
+###
+POST {{baseUrl}}/utenti/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nome": "Andres",
+  "cognome": "Pelizzer",
+  "email": "andres.pelizzer@email.com",
+  "password": "Password123"
+}
+
+// ===============================================================
+// POST: Login di un utente (Dipendente da seed.sql)
+// ===============================================================
+###
+# @name login
+POST {{baseUrl}}/utenti/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "andres.pelizzer@email.com",
+  "password": "Password123"
+}
