@@ -12,10 +12,6 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Playground API su http://localhost:${PORT}`);
-});
-
 // Cors per far accettare al back le richieste che arrivano dal front
 app.use(cors({ origin: process.env.FRONTEND_URL ?? "http://localhost:5173" }));
 
