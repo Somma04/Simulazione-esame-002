@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
@@ -15,8 +14,12 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
 import DettaglioAssegnazione from "./DettaglioAssegnazione";
+import { API_URL } from "../../../utils/api";
 
 const coloreStato = {
   Assegnato: "warning",
@@ -41,7 +44,7 @@ function MieiCorsi() {
 
   const caricaCategorie = async () => {
     try {
-      const resp = await fetch("http://localhost:3000/api/categorie", {
+      const resp = await fetch(`${API_URL}/api/categorie`, {
         headers: { Authorization: `Bearer ${datiToken.token}` },
       });
       if (resp.ok) setCategorie(await resp.json());
@@ -59,12 +62,9 @@ function MieiCorsi() {
       if (filtroCategoria) params.append("categoria", filtroCategoria);
 
       const query = params.toString() ? `?${params.toString()}` : "";
-      const resp = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi${query}`,
-        {
-          headers: { Authorization: `Bearer ${datiToken.token}` },
-        },
-      );
+      const resp = await fetch(`${API_URL}/api/assegnazioni-corsi${query}`, {
+        headers: { Authorization: `Bearer ${datiToken.token}` },
+      });
       const data = await resp.json();
       if (!resp.ok) {
         setErrore(data.errore || "Errore nel caricamento dei corsi.");
@@ -91,7 +91,7 @@ function MieiCorsi() {
     setSuccesso("");
     try {
       const resp = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${id}/completa`,
+        `${API_URL}/api/assegnazioni-corsi/${id}/completa`,
         {
           method: "PUT",
           headers: { Authorization: `Bearer ${datiToken.token}` },

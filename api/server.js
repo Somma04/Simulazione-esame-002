@@ -17,7 +17,12 @@ app.listen(PORT, () => {
 });
 
 // Cors per far accettare al back le richieste che arrivano dal front
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(
+  cors({
+    origin:
+      "http://localhost:5173" ?? "https://api-simulazione002.onrender.com",
+  }),
+);
 
 app.use(express.json());
 

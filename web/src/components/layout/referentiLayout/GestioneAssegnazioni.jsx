@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   Alert,
   Button,
@@ -15,7 +14,11 @@ import {
   Select,
   TextField,
 } from "@mui/material";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 const BADGE_STATO = {
   Assegnato: "warning",
@@ -61,9 +64,9 @@ function GestioneAssegnazioni() {
     const headers = { Authorization: `Bearer ${authInfo.token}` };
     try {
       const [rDip, rCor, rCat] = await Promise.all([
-        fetch("http://localhost:3000/api/utenti/dipendenti", { headers }),
-        fetch("http://localhost:3000/api/corsi", { headers }),
-        fetch("http://localhost:3000/api/categorie", { headers }),
+        fetch(`${API_URL}/api/utenti/dipendenti`, { headers }),
+        fetch(`${API_URL}/api/corsi`, { headers }),
+        fetch(`${API_URL}/api/categorie`, { headers }),
       ]);
       if (rDip.ok) setListaDipendenti(await rDip.json());
       if (rCor.ok) setListaCorsi(await rCor.json());
@@ -85,12 +88,9 @@ function GestioneAssegnazioni() {
       if (fStato) qs.append("stato", fStato);
       const query = qs.toString() ? `?${qs.toString()}` : "";
 
-      const r = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi${query}`,
-        {
-          headers: { Authorization: `Bearer ${authInfo.token}` },
-        },
-      );
+      const r = await fetch(`${API_URL}/api/assegnazioni-corsi${query}`, {
+        headers: { Authorization: `Bearer ${authInfo.token}` },
+      });
       const payload = await r.json();
       if (!r.ok) {
         setAvvisoErrore(
@@ -134,7 +134,7 @@ function GestioneAssegnazioni() {
 
     setInvioInCorso(true);
     try {
-      const r = await fetch("http://localhost:3000/api/assegnazioni-corsi", {
+      const r = await fetch(`${API_URL}/api/assegnazioni-corsi`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -183,7 +183,7 @@ function GestioneAssegnazioni() {
     setInvioInCorso(true);
     try {
       const r = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${voceInModifica.assegnazione_id}`,
+        `${API_URL}/api/assegnazioni-corsi/${voceInModifica.assegnazione_id}`,
         {
           method: "PUT",
           headers: {
@@ -212,13 +212,10 @@ function GestioneAssegnazioni() {
     setAvvisoErrore("");
     setAvvisoOk("");
     try {
-      const r = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${id}/annulla`,
-        {
-          method: "PUT",
-          headers: { Authorization: `Bearer ${authInfo.token}` },
-        },
-      );
+      const r = await fetch(`${API_URL}/api/assegnazioni-corsi/${id}/annulla`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${authInfo.token}` },
+      });
       const payload = await r.json();
       if (!r.ok) {
         setAvvisoErrore(payload.errore || "Annullamento non riuscito.");
@@ -235,13 +232,10 @@ function GestioneAssegnazioni() {
     setAvvisoErrore("");
     setAvvisoOk("");
     try {
-      const r = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${id}`,
-        {
-          method: "DELETE",
-          headers: { Authorization: `Bearer ${authInfo.token}` },
-        },
-      );
+      const r = await fetch(`${API_URL}/api/assegnazioni-corsi/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${authInfo.token}` },
+      });
       if (r.status === 204) {
         setAvvisoOk("Assegnazione eliminata.");
         caricaAssegnazioni();

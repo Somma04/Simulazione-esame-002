@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
 import { Alert, CircularProgress, Divider } from "@mui/material";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 function ElencoDipendenti() {
   const [dipendenti, setDipendenti] = useState([]);
@@ -13,7 +16,7 @@ function ElencoDipendenti() {
       if (!authInfo) return;
 
       try {
-        const r = await fetch("http://localhost:3000/api/utenti/dipendenti", {
+        const r = await fetch(`${API_URL}/api/utenti/dipendenti`, {
           headers: { Authorization: `Bearer ${authInfo.token}` },
         });
         const payload = await r.json();

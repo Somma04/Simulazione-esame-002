@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   Alert,
   Button,
@@ -13,7 +12,11 @@ import {
   Select,
   TextField,
 } from "@mui/material";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 function Statistiche() {
   const [riepilogo, setRiepilogo] = useState([]);
@@ -35,8 +38,8 @@ function Statistiche() {
       const headers = { Authorization: `Bearer ${authInfo.token}` };
       try {
         const [rCat, rDip] = await Promise.all([
-          fetch("http://localhost:3000/api/categorie", { headers }),
-          fetch("http://localhost:3000/api/utenti/dipendenti", { headers }),
+          fetch(`${API_URL}/api/categorie`, { headers }),
+          fetch(`${API_URL}/api/utenti/dipendenti`, { headers }),
         ]);
         if (rCat.ok) setCategorie(await rCat.json());
         if (rDip.ok) setDipendenti(await rDip.json());
@@ -60,12 +63,9 @@ function Statistiche() {
         if (dipSelezionato) qs.append("dipendente", dipSelezionato);
         const query = qs.toString() ? `?${qs.toString()}` : "";
 
-        const r = await fetch(
-          `http://localhost:3000/api/statistiche/academy${query}`,
-          {
-            headers: { Authorization: `Bearer ${authInfo.token}` },
-          },
-        );
+        const r = await fetch(`${API_URL}/api/statistiche/academy${query}`, {
+          headers: { Authorization: `Bearer ${authInfo.token}` },
+        });
         const payload = await r.json();
         if (!r.ok) {
           setErrore(

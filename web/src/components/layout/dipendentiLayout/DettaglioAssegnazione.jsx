@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
@@ -8,7 +7,11 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Divider from "@mui/material/Divider";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 const coloreStato = {
   Assegnato: "warning",
@@ -38,7 +41,7 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
       setErrore("");
       try {
         const resp = await fetch(
-          `http://localhost:3000/api/assegnazioni-corsi/${assegnazioneId}`,
+          `${API_URL}/api/assegnazioni-corsi/${assegnazioneId}`,
           {
             headers: { Authorization: `Bearer ${datiToken.token}` },
           },
@@ -67,7 +70,7 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
     setErrore("");
     try {
       const resp = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${assegnazioneId}/completa`,
+        `${API_URL}/api/assegnazioni-corsi/${assegnazioneId}/completa`,
         {
           method: "PUT",
           headers: { Authorization: `Bearer ${datiToken.token}` },

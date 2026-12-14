@@ -12,6 +12,7 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../utils/api";
 
 function RegisterForm() {
   const [caricamento, setCaricamento] = useState(false);
@@ -79,7 +80,7 @@ function RegisterForm() {
     }
 
     try {
-      const resp = await fetch("http://localhost:3000/api/utenti/register", {
+      const resp = await fetch(`${API_URL}/api/utenti/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datiForm),

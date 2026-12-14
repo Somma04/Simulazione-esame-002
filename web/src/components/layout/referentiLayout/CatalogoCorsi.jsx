@@ -18,6 +18,7 @@ import {
   TextField,
 } from "@mui/material";
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 const STATO_INIZIALE_MODULO = {
   titolo: "",
@@ -49,7 +50,7 @@ function CatalogoCorsi() {
   const recuperaCategorie = async () => {
     if (!authInfo) return;
     try {
-      const r = await fetch("http://localhost:3000/api/categorie", {
+      const r = await fetch(`${API_URL}/api/categorie`, {
         headers: { Authorization: `Bearer ${authInfo.token}` },
       });
       if (r.ok) setElencoCategorie(await r.json());
@@ -68,7 +69,7 @@ function CatalogoCorsi() {
       if (filtroStatoAttivo !== "") qs.append("attivo", filtroStatoAttivo);
       const suffisso = qs.toString() ? `?${qs.toString()}` : "";
 
-      const r = await fetch(`http://localhost:3000/api/corsi${suffisso}`, {
+      const r = await fetch(`${API_URL}/api/corsi${suffisso}`, {
         headers: { Authorization: `Bearer ${authInfo.token}` },
       });
       const payload = await r.json();
@@ -137,8 +138,8 @@ function CatalogoCorsi() {
     setSalvataggioInCorso(true);
     try {
       const url = idInModifica
-        ? `http://localhost:3000/api/corsi/${idInModifica}`
-        : "http://localhost:3000/api/corsi";
+        ? `${API_URL}/api/corsi/${idInModifica}`
+        : `${API_URL}/api/corsi`;
       const metodo = idInModifica ? "PUT" : "POST";
 
       const r = await fetch(url, {
@@ -175,13 +176,10 @@ function CatalogoCorsi() {
     setMsgErrore("");
     setMsgConferma("");
     try {
-      const r = await fetch(
-        `http://localhost:3000/api/corsi/${corsoId}/disattiva`,
-        {
-          method: "PUT",
-          headers: { Authorization: `Bearer ${authInfo.token}` },
-        },
-      );
+      const r = await fetch(`${API_URL}/api/corsi/${corsoId}/disattiva`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${authInfo.token}` },
+      });
       const payload = await r.json();
       if (!r.ok) {
         setMsgErrore(payload.errore || "Disattivazione fallita.");
@@ -198,13 +196,10 @@ function CatalogoCorsi() {
     setMsgErrore("");
     setMsgConferma("");
     try {
-      const r = await fetch(
-        `http://localhost:3000/api/corsi/${corsoId}/attiva`,
-        {
-          method: "PUT",
-          headers: { Authorization: `Bearer ${authInfo.token}` },
-        },
-      );
+      const r = await fetch(`${API_URL}/api/corsi/${corsoId}/attiva`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${authInfo.token}` },
+      });
       const payload = await r.json();
       if (!r.ok) {
         setMsgErrore(payload.errore || "Attivazione fallita.");
@@ -221,7 +216,7 @@ function CatalogoCorsi() {
     setMsgErrore("");
     setMsgConferma("");
     try {
-      const r = await fetch(`http://localhost:3000/api/corsi/${corsoId}`, {
+      const r = await fetch(`${API_URL}/api/corsi/${corsoId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${authInfo.token}` },
       });

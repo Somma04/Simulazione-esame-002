@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
+
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 function HomeReferente() {
   const [corsi, setCorsi] = useState([]);
@@ -25,9 +28,9 @@ function HomeReferente() {
       try {
         const [respCorsi, respAssegnazioni, respDipendenti] = await Promise.all(
           [
-            fetch("http://localhost:3000/api/corsi", { headers }),
-            fetch("http://localhost:3000/api/assegnazioni-corsi", { headers }),
-            fetch("http://localhost:3000/api/utenti/dipendenti", { headers }),
+            fetch(`${API_URL}/api/corsi`, { headers }),
+            fetch(`${API_URL}/api/assegnazioni-corsi`, { headers }),
+            fetch(`${API_URL}/api/utenti/dipendenti`, { headers }),
           ],
         );
 

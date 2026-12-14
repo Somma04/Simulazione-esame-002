@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
+
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 function HomeDipendente() {
   const [assegnazioni, setAssegnazioni] = useState([]);
@@ -20,12 +23,9 @@ function HomeDipendente() {
       if (!datiToken) return;
 
       try {
-        const resp = await fetch(
-          "http://localhost:3000/api/assegnazioni-corsi",
-          {
-            headers: { Authorization: `Bearer ${datiToken.token}` },
-          },
-        );
+        const resp = await fetch(`${API_URL}/api/assegnazioni-corsi`, {
+          headers: { Authorization: `Bearer ${datiToken.token}` },
+        });
         const data = await resp.json();
         if (!resp.ok) {
           setErrore(data.errore || "Errore nel caricamento dei corsi.");

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -6,8 +5,12 @@ import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
 import Divider from "@mui/material/Divider";
+
+import { useEffect, useState } from "react";
+
 import { getDatiToken } from "../../../utils/token";
 import DettaglioAssegnazione from "./DettaglioAssegnazione";
+import { API_URL } from "../../../utils/api";
 
 function ScadenzeDipendente() {
   const [assegnazioni, setAssegnazioni] = useState([]);
@@ -22,7 +25,7 @@ function ScadenzeDipendente() {
     setCaricamento(true);
     setErrore("");
     try {
-      const resp = await fetch("http://localhost:3000/api/assegnazioni-corsi", {
+      const resp = await fetch(`${API_URL}/api/assegnazioni-corsi`, {
         headers: { Authorization: `Bearer ${datiToken.token}` },
       });
       const data = await resp.json();
@@ -47,7 +50,7 @@ function ScadenzeDipendente() {
     setSuccesso("");
     try {
       const resp = await fetch(
-        `http://localhost:3000/api/assegnazioni-corsi/${id}/completa`,
+        `${API_URL}/api/assegnazioni-corsi/${id}/completa`,
         {
           method: "PUT",
           headers: { Authorization: `Bearer ${datiToken.token}` },
