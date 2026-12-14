@@ -96,7 +96,7 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
       slotProps={{
         paper: {
           className:
-            "bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl",
+            "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
         },
       }}
     >

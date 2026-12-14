@@ -351,7 +351,7 @@ function GestioneAssegnazioni() {
           Nessuna assegnazione trovata per i filtri selezionati.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0b0e0d]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
               <tr>
@@ -418,14 +418,16 @@ function GestioneAssegnazioni() {
                             Annulla
                           </Button>
                         )}
-                      <Button
-                        size="small"
-                        color="error"
-                        variant="outlined"
-                        onClick={() => eliminaRiga(riga.assegnazione_id)}
-                      >
-                        Elimina
-                      </Button>
+                      {modDati.stato === "Attivo" && (
+                        <Button
+                          size="small"
+                          color="error"
+                          variant="outlined"
+                          onClick={() => eliminaRiga(riga.assegnazione_id)}
+                        >
+                          Elimina
+                        </Button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -444,7 +446,7 @@ function GestioneAssegnazioni() {
         slotProps={{
           paper: {
             className:
-              "bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl",
+              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
           },
         }}
       >
@@ -531,7 +533,7 @@ function GestioneAssegnazioni() {
         slotProps={{
           paper: {
             className:
-              "bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl",
+              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
           },
         }}
       >

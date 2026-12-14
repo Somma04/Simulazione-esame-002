@@ -198,7 +198,7 @@ function MieiCorsi() {
       ) : (
         <TableContainer
           component={Paper}
-          className="bg-[#0b0e0d] border border-white/10 rounded-2xl"
+          className="bg-[#141918] border border-white/10 rounded-2xl"
         >
           <Table size="small">
             <TableHead>

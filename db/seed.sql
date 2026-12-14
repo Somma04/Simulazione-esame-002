@@ -19,8 +19,8 @@ TRUNCATE assegnazioni_corso, corsi, categorie_corso, utenti RESTART IDENTITY CAS
 -- Utenti
 -- ---------------------------------------------------------------------
 INSERT INTO utenti (nome, cognome, email, password_hash, ruolo) VALUES
-  ('Laura',  'Bianchi',  'laura.bianchi@azienda.example', '$2a$12$alvKs7gYG3Fm/CS6HPdAgOOHXaDVcOmHZng.yRuqSpkFMZYQht7bq', 'Referente'),
-  ('Mario',  'Rossi',    'mario.rossi@azienda.example',   '$2a$12$0.2lKXVy15CaZvFuKABmNO2jVrivKAMeXFb/EXAkGQMqfiLjNcPXG', 'Dipendente'),
+  ('Alessandro',  'Somma',  'alessandro.somma@email.com', '$2a$12$alvKs7gYG3Fm/CS6HPdAgOOHXaDVcOmHZng.yRuqSpkFMZYQht7bq', 'Referente'),
+  ('Andres',  'Pelizzer',    'andres.pelizzer@email.com',   '$2a$12$0.2lKXVy15CaZvFuKABmNO2jVrivKAMeXFb/EXAkGQMqfiLjNcPXG', 'Dipendente'),
   ('Giulia', 'Verdi',    'giulia.verdi@azienda.example',  '$2a$12$AmGQZhj4j2aOMNQ9e/CsuOYLzHbxe4G51ZOG7DAb22N4FXjmzFTIe', 'Dipendente'),
   ('Luca',   'Esposito', 'luca.esposito@azienda.example', '$2a$12$F4y3zKQP0IZeaav07waANenMAJ6BPxjwqcTMsq8Z47vPR1iuIQKom', 'Dipendente');
 

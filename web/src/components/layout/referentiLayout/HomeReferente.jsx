@@ -45,7 +45,9 @@ function HomeReferente() {
   }, []);
 
   const corsiAttivi = corsi.filter((c) => c.attivo).length;
-  const completate = assegnazioni.filter((a) => a.stato === "Completato").length;
+  const completate = assegnazioni.filter(
+    (a) => a.stato === "Completato",
+  ).length;
   const scadute = assegnazioni.filter((a) => a.stato === "Scaduto").length;
 
   const daMonitorare = assegnazioni
@@ -90,7 +92,7 @@ function HomeReferente() {
         ].map((kpi) => (
           <Card
             key={kpi.label}
-            className="bg-[#0b0e0d] border border-white/10 rounded-2xl"
+            className="bg-[#141918] border border-white/10 rounded-2xl"
           >
             <CardContent>
               <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
@@ -105,7 +107,7 @@ function HomeReferente() {
       </div>
 
       {/* Assegnazioni da monitorare */}
-      <Card className="bg-[#0b0e0d] border border-white/10 rounded-2xl">
+      <Card className="bg-[#141918] border border-white/10 rounded-2xl">
         <CardContent className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-[#F6F4F3]">

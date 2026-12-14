@@ -71,7 +71,7 @@ function ScadenzeDipendente() {
   const renderCard = (a, isScaduto) => (
     <Card
       key={a.assegnazione_id}
-      className={`bg-[#0b0e0d] rounded-2xl border ${
+      className={`bg-[#141918] rounded-2xl border ${
         isScaduto ? "border-red-500/40" : "border-white/10"
       }`}
     >

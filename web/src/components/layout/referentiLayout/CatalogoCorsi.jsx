@@ -128,7 +128,9 @@ function CatalogoCorsi() {
       return;
     }
     if (durataOre <= 0 || !Number.isInteger(durataOre)) {
-      setErroreModulo("La durata in ore deve essere un numero intero positivo.");
+      setErroreModulo(
+        "La durata in ore deve essere un numero intero positivo.",
+      );
       return;
     }
 
@@ -186,6 +188,29 @@ function CatalogoCorsi() {
         return;
       }
       setMsgConferma(payload.successo || "Corso disattivato.");
+      recuperaCatalogo();
+    } catch {
+      setMsgErrore("Connessione al backend non disponibile.");
+    }
+  };
+
+  const attivaVoce = async (corsoId) => {
+    setMsgErrore("");
+    setMsgConferma("");
+    try {
+      const r = await fetch(
+        `http://localhost:3000/api/corsi/${corsoId}/attiva`,
+        {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${authInfo.token}` },
+        },
+      );
+      const payload = await r.json();
+      if (!r.ok) {
+        setMsgErrore(payload.errore || "Attivazione fallita.");
+        return;
+      }
+      setMsgConferma(payload.successo || "Corso attivato.");
       recuperaCatalogo();
     } catch {
       setMsgErrore("Connessione al backend non disponibile.");
@@ -271,7 +296,7 @@ function CatalogoCorsi() {
           Nessun corso presente per i criteri selezionati.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0b0e0d]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
               <tr>
@@ -287,7 +312,9 @@ function CatalogoCorsi() {
               {elencoCorsi.map((voce) => (
                 <tr key={voce.corso_id} className="hover:bg-white/5">
                   <td className="px-4 py-3 max-w-xs">
-                    <p className="font-semibold text-[#F6F4F3]">{voce.titolo}</p>
+                    <p className="font-semibold text-[#F6F4F3]">
+                      {voce.titolo}
+                    </p>
                     <p className="text-xs text-[#F6F4F3]/60 mt-0.5">
                       {voce.descrizione}
                     </p>
@@ -313,7 +340,7 @@ function CatalogoCorsi() {
                       >
                         Modifica
                       </Button>
-                      {voce.attivo && (
+                      {voce.attivo ? (
                         <Button
                           size="small"
                           color="warning"
@@ -321,6 +348,15 @@ function CatalogoCorsi() {
                           onClick={() => disattivaVoce(voce.corso_id)}
                         >
                           Disattiva
+                        </Button>
+                      ) : (
+                        <Button
+                          size="small"
+                          color="success"
+                          variant="outlined"
+                          onClick={() => attivaVoce(voce.corso_id)}
+                        >
+                          Attiva
                         </Button>
                       )}
                       <Button
@@ -348,7 +384,7 @@ function CatalogoCorsi() {
         slotProps={{
           paper: {
             className:
-              "bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl",
+              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
           },
         }}
       >
@@ -425,23 +461,6 @@ function CatalogoCorsi() {
                 }
                 label="Corso obbligatorio"
               />
-
-              {idInModifica && (
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={moduloCorso.attivo}
-                      onChange={(e) =>
-                        setModuloCorso((p) => ({
-                          ...p,
-                          attivo: e.target.checked,
-                        }))
-                      }
-                    />
-                  }
-                  label="Corso attivo"
-                />
-              )}
             </div>
           </DialogContent>
 

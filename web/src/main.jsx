@@ -18,8 +18,8 @@ const tema = createTheme({
       main: "#23967F",
     },
     background: {
-      default: "#040404",
-      paper: "#121615",
+      default: "#121514",
+      paper: "#1B201E",
     },
     text: {
       primary: "#F6F4F3",

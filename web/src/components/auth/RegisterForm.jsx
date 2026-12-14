@@ -104,7 +104,7 @@ function RegisterForm() {
         component={"form"}
         onSubmit={validaCampiForm}
         method="POST"
-        className="flex flex-col items-center w-sm p-7 bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl shadow-xl"
+        className="flex flex-col items-center w-sm p-7 bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl shadow-xl"
       >
         <CardHeader
           title={

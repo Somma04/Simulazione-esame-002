@@ -1,15 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  Alert,
-  CircularProgress,
-  Divider,
-  TextField,
-} from "@mui/material";
+import { Alert, CircularProgress, Divider } from "@mui/material";
 import { getDatiToken } from "../../../utils/token";
 
 function ElencoDipendenti() {
   const [dipendenti, setDipendenti] = useState([]);
-  const [ricerca, setRicerca] = useState("");
   const [caricamento, setCaricamento] = useState(true);
   const [errore, setErrore] = useState("");
 
@@ -38,16 +32,6 @@ function ElencoDipendenti() {
     carica();
   }, []);
 
-  const termine = ricerca.trim().toLowerCase();
-  const filtrati = dipendenti.filter((d) => {
-    if (!termine) return true;
-    return (
-      d.nome.toLowerCase().includes(termine) ||
-      d.cognome.toLowerCase().includes(termine) ||
-      d.email.toLowerCase().includes(termine)
-    );
-  });
-
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -55,31 +39,23 @@ function ElencoDipendenti() {
           ELENCO DIPENDENTI
         </h2>
         <span className="text-sm text-[#F6F4F3]/60">
-          Totale: {filtrati.length}
+          Totale: {dipendenti.length}
         </span>
       </div>
       <Divider />
 
       {errore && <Alert severity="error">{errore}</Alert>}
 
-      <TextField
-        size="small"
-        fullWidth
-        label="Cerca per nome, cognome o email"
-        value={ricerca}
-        onChange={(e) => setRicerca(e.target.value)}
-      />
-
       {caricamento ? (
         <div className="flex justify-center py-12">
           <CircularProgress />
         </div>
-      ) : filtrati.length === 0 ? (
+      ) : dipendenti.length === 0 ? (
         <p className="text-sm text-[#F6F4F3]/60 py-6">
-          Nessun dipendente corrisponde alla ricerca.
+          Nessun dipendente trovato.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0b0e0d]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
               <tr>
@@ -89,7 +65,7 @@ function ElencoDipendenti() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {filtrati.map((d) => (
+              {dipendenti.map((d) => (
                 <tr key={d.utente_id} className="hover:bg-white/5">
                   <td className="px-4 py-3 text-[#F6F4F3]/60">
                     #{d.utente_id}

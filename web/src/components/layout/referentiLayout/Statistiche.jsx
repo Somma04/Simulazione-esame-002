@@ -166,7 +166,7 @@ function Statistiche() {
 
       {/* Sintesi complessiva sul periodo filtrato */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="bg-[#0b0e0d] border border-white/10 rounded-2xl">
+        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
           <CardContent>
             <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
               Corsi assegnati
@@ -176,7 +176,7 @@ function Statistiche() {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-[#0b0e0d] border border-white/10 rounded-2xl">
+        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
           <CardContent>
             <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
               Corsi completati
@@ -186,7 +186,7 @@ function Statistiche() {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-[#0b0e0d] border border-white/10 rounded-2xl">
+        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
           <CardContent>
             <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
               Tasso completamento
@@ -207,7 +207,7 @@ function Statistiche() {
           Nessun dato statistico disponibile per i filtri selezionati.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0b0e0d]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
               <tr>

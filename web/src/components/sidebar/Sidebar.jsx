@@ -30,7 +30,7 @@ function Sidebar() {
 
   return (
     <div className="h-full">
-      <Paper className="w-72 h-full rounded-2xl p-6 flex flex-col bg-[#121615] text-[#F6F4F3] border border-white/10">
+      <Paper className="w-72 h-full rounded-2xl p-6 flex flex-col bg-[#1B201E] text-[#F6F4F3] border border-white/10">
         <div className="mb-4">
           <h2 className="text-2xl font-serif text-[#23967F] font-bold tracking-wide">
             ACADEMY AZIENDALE

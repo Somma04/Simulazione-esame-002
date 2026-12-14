@@ -6,6 +6,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
+import EmailIcon from "@mui/icons-material/Email";
 import TextField from "@mui/material/TextField";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
@@ -83,7 +84,7 @@ function LoginForm() {
         component={"form"}
         onSubmit={validaCampiForm}
         method="POST"
-        className="flex flex-col items-center w-sm p-7 bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl shadow-xl"
+        className="flex flex-col items-center w-sm p-7 bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl shadow-xl"
       >
         <CardHeader
           title={
