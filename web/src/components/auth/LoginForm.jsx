@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
@@ -10,6 +8,11 @@ import TextField from "@mui/material/TextField";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+import { API_URL } from "../../utils/api";
 
 function LoginForm() {
   const [caricamento, setCaricamento] = useState(false);
@@ -52,7 +55,7 @@ function LoginForm() {
     }
 
     try {
-      const resp = await fetch("http://localhost:3000/api/utenti/login", {
+      const resp = await fetch(`${API_URL}/api/utenti/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datiForm),

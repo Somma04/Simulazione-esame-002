@@ -1,13 +1,19 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
+
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { getDatiToken } from "../../../utils/token";
+import { API_URL } from "../../../utils/api";
 
 function giorniAllaScadenza(dataIso) {
-  const [anno, mese, giorno] = String(dataIso).slice(0, 10).split("-").map(Number);
+  const [anno, mese, giorno] = String(dataIso)
+    .slice(0, 10)
+    .split("-")
+    .map(Number);
   const scadenza = new Date(anno, mese - 1, giorno);
   const oggi = new Date();
   oggi.setHours(0, 0, 0, 0);
@@ -38,9 +44,9 @@ function HomeReferente() {
       try {
         const [respCorsi, respAssegnazioni, respDipendenti] = await Promise.all(
           [
-            fetch("http://localhost:3000/api/corsi", { headers }),
-            fetch("http://localhost:3000/api/assegnazioni-corsi", { headers }),
-            fetch("http://localhost:3000/api/utenti/dipendenti", { headers }),
+            fetch(`${API_URL}/api/corsi`, { headers }),
+            fetch(`${API_URL}/api/assegnazioni-corsi`, { headers }),
+            fetch(`${API_URL}/api/utenti/dipendenti`, { headers }),
           ],
         );
 
@@ -168,7 +174,9 @@ function HomeReferente() {
                   <div className="flex items-center gap-3">
                     <div className="text-left sm:text-right">
                       <p className="text-sm text-[#F6F4F3]">
-                        {new Date(item.data_scadenza).toLocaleDateString("it-IT")}
+                        {new Date(item.data_scadenza).toLocaleDateString(
+                          "it-IT",
+                        )}
                       </p>
                       <p
                         className={`text-xs ${
