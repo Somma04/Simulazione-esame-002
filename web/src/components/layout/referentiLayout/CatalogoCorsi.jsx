@@ -17,6 +17,7 @@ import {
   Select,
   TextField,
 } from "@mui/material";
+import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import { getDatiToken } from "../../../utils/token";
 import { API_URL } from "../../../utils/api";
 
@@ -44,6 +45,9 @@ function CatalogoCorsi() {
   const [moduloCorso, setModuloCorso] = useState(STATO_INIZIALE_MODULO);
   const [erroreModulo, setErroreModulo] = useState("");
   const [salvataggioInCorso, setSalvataggioInCorso] = useState(false);
+
+  const [corsoDaEliminare, setCorsoDaEliminare] = useState(null);
+  const [eliminazioneInCorso, setEliminazioneInCorso] = useState(false);
 
   const authInfo = getDatiToken();
 
@@ -215,20 +219,26 @@ function CatalogoCorsi() {
   const eliminaVoce = async (corsoId) => {
     setMsgErrore("");
     setMsgConferma("");
+    setEliminazioneInCorso(true);
     try {
       const r = await fetch(`${API_URL}/api/corsi/${corsoId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${authInfo.token}` },
       });
       if (r.status === 204) {
+        setCorsoDaEliminare(null);
         setMsgConferma("Corso rimosso dal catalogo.");
         recuperaCatalogo();
         return;
       }
       const payload = await r.json();
+      setCorsoDaEliminare(null);
       setMsgErrore(payload.errore || "Impossibile eliminare il corso.");
     } catch {
+      setCorsoDaEliminare(null);
       setMsgErrore("Connessione al backend non disponibile.");
+    } finally {
+      setEliminazioneInCorso(false);
     }
   };
 
@@ -358,7 +368,7 @@ function CatalogoCorsi() {
                         size="small"
                         color="error"
                         variant="outlined"
-                        onClick={() => eliminaVoce(voce.corso_id)}
+                        onClick={() => setCorsoDaEliminare(voce)}
                       >
                         Elimina
                       </Button>
@@ -477,6 +487,62 @@ function CatalogoCorsi() {
             </Button>
           </DialogActions>
         </form>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(corsoDaEliminare)}
+        onClose={() => {
+          if (!eliminazioneInCorso) setCorsoDaEliminare(null);
+        }}
+        fullWidth
+        maxWidth="xs"
+        slotProps={{
+          paper: {
+            className:
+              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
+          },
+        }}
+      >
+        <DialogTitle className="flex items-center gap-3 font-serif font-bold">
+          <span className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/25 text-red-400 flex items-center justify-center shrink-0">
+            <WarningAmberOutlinedIcon fontSize="small" />
+          </span>
+          <span>Elimina corso</span>
+        </DialogTitle>
+        <Divider />
+        <DialogContent className="flex flex-col gap-2 pt-4">
+          <p className="text-sm text-[#F6F4F3]">
+            Sei sicuro di voler eliminare il corso{" "}
+            <span className="font-semibold text-white">
+              &ldquo;{corsoDaEliminare?.titolo}&rdquo;
+            </span>
+            ?
+          </p>
+          <p className="text-xs text-[#F6F4F3]/60">
+            L&apos;operazione è definitiva ed è consentita solo se il corso non
+            ha assegnazioni collegate.
+          </p>
+        </DialogContent>
+        <DialogActions className="px-6 pb-4 gap-2">
+          <Button
+            type="button"
+            disabled={eliminazioneInCorso}
+            onClick={() => setCorsoDaEliminare(null)}
+            className="text-[#F6F4F3]/80 rounded-xl"
+          >
+            Annulla
+          </Button>
+          <Button
+            type="button"
+            color="error"
+            variant="contained"
+            disabled={eliminazioneInCorso}
+            onClick={() => eliminaVoce(corsoDaEliminare.corso_id)}
+            className="rounded-xl font-semibold"
+          >
+            {eliminazioneInCorso ? "Eliminazione..." : "Elimina"}
+          </Button>
+        </DialogActions>
       </Dialog>
     </div>
   );

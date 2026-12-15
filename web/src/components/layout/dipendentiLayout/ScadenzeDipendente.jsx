@@ -138,9 +138,7 @@ function ScadenzeDipendente() {
               Scaduti ({scaduti.length})
             </h3>
             {scaduti.length === 0 ? (
-              <p className="text-sm text-[#F6F4F3]/60">
-                Nessun corso scaduto. Ottimo lavoro!
-              </p>
+              <p className="text-sm text-[#F6F4F3]/60">Nessun corso scaduto.</p>
             ) : (
               scaduti.map((a) => renderCard(a, true))
             )}
@@ -152,7 +150,7 @@ function ScadenzeDipendente() {
             </h3>
             {inCorso.length === 0 ? (
               <p className="text-sm text-[#F6F4F3]/60">
-                Nessun corso in scadenza al momento.
+                Nessun corso in scadenza.
               </p>
             ) : (
               inCorso.map((a) => renderCard(a, false))

@@ -1,20 +1,15 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardActions from "@mui/material/CardActions";
-import CardContent from "@mui/material/CardContent";
-import CardHeader from "@mui/material/CardHeader";
+import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
-import EmailIcon from "@mui/icons-material/Email";
+import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
-import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
-
-import { useState } from "react";
-
-import { Link, useNavigate } from "react-router-dom";
-import { API_URL } from "../../utils/api";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 function LoginForm() {
   const [caricamento, setCaricamento] = useState(false);
@@ -57,7 +52,7 @@ function LoginForm() {
     }
 
     try {
-      const resp = await fetch(`${API_URL}/api/utenti/login`, {
+      const resp = await fetch("http://localhost:3000/api/utenti/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datiForm),
@@ -80,93 +75,123 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <Card
-        component={"form"}
-        onSubmit={validaCampiForm}
-        method="POST"
-        className="flex flex-col items-center w-sm p-7 bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl shadow-xl"
-      >
-        <CardHeader
-          title={
-            <h2 className="text-2xl font-serif font-bold text-[#F6F4F3]">
-              LOGIN
-            </h2>
-          }
-        />
-        <CardContent className="flex flex-col gap-4 w-full">
-          {testoErrore && <Alert severity="error">{testoErrore}</Alert>}
-          <TextField
-            fullWidth
-            id="email"
-            name="email"
-            label="Email"
-            variant="outlined"
-            value={datiForm.email}
-            onChange={controlloCampi}
-            error={
-              errore &&
-              (datiForm.email.trim() === "" ||
-                !datiForm.email.includes("@") ||
-                datiForm.email.length > 100)
-            }
-          />
-          <TextField
-            fullWidth
-            type={mostraPassword ? "text" : "password"}
-            id="password"
-            name="password"
-            label="Password"
-            variant="outlined"
-            value={datiForm.password}
-            onChange={controlloCampi}
-            error={
-              errore &&
-              (datiForm.password.trim() === "" || datiForm.password.length < 8)
-            }
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      type="button"
-                      onClick={() => {
-                        setMostraPassword(!mostraPassword);
-                      }}
-                      edge="end"
-                    >
-                      {mostraPassword ? (
-                        <VisibilityOffOutlinedIcon />
-                      ) : (
-                        <VisibilityOutlinedIcon />
-                      )}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
-        </CardContent>
-        <CardActions className="flex flex-col gap-2 w-full">
-          <Button
-            type="submit"
-            variant="contained"
-            disabled={caricamento}
-            className="w-full bg-[#23967F] text-white rounded-xl py-2.5 font-semibold"
+    <div className="min-h-screen bg-[#040404] text-[#F6F4F3] flex flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md flex flex-col">
+        {/* Intestazione Brand */}
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-[#23967F]/15 border border-[#23967F]/30 text-[#23967F] flex items-center justify-center shrink-0">
+            <SchoolOutlinedIcon fontSize="small" />
+          </div>
+          <div>
+            <p className="font-serif font-bold tracking-wide text-lg text-[#F6F4F3] leading-tight">
+              ACADEMY AZIENDALE
+            </p>
+            <p className="text-xs text-[#F6F4F3]/55">
+              Portale formazione interna
+            </p>
+          </div>
+        </div>
+
+        {/* Card form */}
+        <Paper
+          elevation={0}
+          className="bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl p-7 sm:p-8 shadow-2xl"
+        >
+          <div>
+            <h1 className="text-2xl font-serif font-bold text-[#F6F4F3]">
+              Accedi
+            </h1>
+            <p className="text-sm text-[#F6F4F3]/60 mt-1">
+              Inserisci le tue credenziali per accedere
+            </p>
+          </div>
+
+          <form
+            onSubmit={validaCampiForm}
+            method="POST"
+            className="flex flex-col gap-4 mt-6"
           >
-            {caricamento ? "ACCESSO..." : "ACCEDI"}
-          </Button>
-          <Button
-            type="button"
-            component={Link}
-            to="/register"
-            size="small"
-            className="text-[#23967F] font-medium hover:bg-transparent hover:underline"
-          >
-            Non hai un account? Registrati
-          </Button>
-        </CardActions>
-      </Card>
+            {testoErrore && <Alert severity="error">{testoErrore}</Alert>}
+
+            <TextField
+              fullWidth
+              id="email"
+              name="email"
+              type="email"
+              label="Email aziendale"
+              variant="outlined"
+              autoComplete="email"
+              value={datiForm.email}
+              onChange={controlloCampi}
+              error={
+                errore &&
+                (datiForm.email.trim() === "" ||
+                  !datiForm.email.includes("@") ||
+                  datiForm.email.length > 100)
+              }
+            />
+
+            <TextField
+              fullWidth
+              type={mostraPassword ? "text" : "password"}
+              id="password"
+              name="password"
+              label="Password"
+              variant="outlined"
+              autoComplete="current-password"
+              value={datiForm.password}
+              onChange={controlloCampi}
+              error={
+                errore &&
+                (datiForm.password.trim() === "" ||
+                  datiForm.password.length < 8)
+              }
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        type="button"
+                        onClick={() => setMostraPassword(!mostraPassword)}
+                        edge="end"
+                      >
+                        {mostraPassword ? (
+                          <VisibilityOffOutlinedIcon />
+                        ) : (
+                          <VisibilityOutlinedIcon />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={caricamento}
+              className="w-full mt-2 bg-[#23967F] hover:bg-[#1c7c69] text-white rounded-xl py-3 font-semibold tracking-wide"
+            >
+              {caricamento ? "ACCESSO IN CORSO..." : "ACCEDI"}
+            </Button>
+          </form>
+
+          <Divider className="my-6 border-white/10" />
+
+          <div className="flex items-center justify-center gap-2 text-sm">
+            <span className="text-[#F6F4F3]/60">
+              Non hai ancora un account?
+            </span>
+            <Link
+              to="/register"
+              className="text-[#23967F] font-medium hover:underline"
+            >
+              Registrati
+            </Link>
+          </div>
+        </Paper>
+      </div>
     </div>
   );
 }

@@ -1,15 +1,26 @@
-import Alert from "@mui/material/Alert";
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
-import CircularProgress from "@mui/material/CircularProgress";
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import Alert from "@mui/material/Alert";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
 import { getDatiToken } from "../../../utils/token";
 import { API_URL } from "../../../utils/api";
+
+function giorniAllaScadenza(dataIso) {
+  const [anno, mese, giorno] = String(dataIso).slice(0, 10).split("-").map(Number);
+  const scadenza = new Date(anno, mese - 1, giorno);
+  const oggi = new Date();
+  oggi.setHours(0, 0, 0, 0);
+  return Math.round((scadenza - oggi) / (1000 * 60 * 60 * 24));
+}
+
+function etichettaGiorni(giorni) {
+  if (giorni === 0) return "Scade oggi";
+  if (giorni === 1) return "Scade domani";
+  if (giorni > 1) return `Tra ${giorni} giorni`;
+  return `Scaduto da ${Math.abs(giorni)} giorni`;
+}
 
 function HomeDipendente() {
   const [assegnazioni, setAssegnazioni] = useState([]);
@@ -52,7 +63,12 @@ function HomeDipendente() {
   const scaduti = assegnazioni.filter((a) => a.stato === "Scaduto").length;
 
   const prossimeScadenze = assegnazioni
-    .filter((a) => a.stato === "Assegnato" || a.stato === "Scaduto")
+    .filter((a) => a.stato === "Assegnato")
+    .sort(
+      (a, b) =>
+        new Date(String(a.data_scadenza).slice(0, 10)) -
+        new Date(String(b.data_scadenza).slice(0, 10)),
+    )
     .slice(0, 3);
 
   if (caricamento) {
@@ -64,104 +80,119 @@ function HomeDipendente() {
   }
 
   return (
-    <div className="flex flex-col gap-6 mt-5">
+    <div className="flex flex-col gap-24 mt-10">
       {errore && <Alert severity="error">{errore}</Alert>}
 
-      {/* 1. Card KPI */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Statistiche inline senza card */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-white/10">
         {[
           {
-            label: "Totale assegnati",
+            label: "Totale assegnazioni",
             valore: totale,
             colore: "text-[#F6F4F3]",
+            rotta: "/miei-corsi",
+            classeColonna: "lg:pr-6",
           },
           {
             label: "Da completare",
             valore: daCompletare,
             colore: "text-amber-400",
+            rotta: "/scadenze",
+            classeColonna: "lg:px-6",
           },
-          { label: "Completati", valore: completati, colore: "text-[#23967F]" },
-          { label: "Scaduti", valore: scaduti, colore: "text-red-400" },
-        ].map((kpi) => (
-          <Card
-            key={kpi.label}
-            className="bg-[#141918] border border-white/10 rounded-2xl"
-          >
-            <CardContent>
-              <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
-                {kpi.label}
+          {
+            label: "Completate",
+            valore: completati,
+            colore: "text-[#23967F]",
+            rotta: "/miei-corsi",
+            classeColonna: "lg:px-6",
+          },
+          {
+            label: "Scadute",
+            valore: scaduti,
+            colore: "text-red-400",
+            rotta: "/scadenze",
+            classeColonna: "lg:pl-6",
+          },
+        ].map((stat) => (
+          <div key={stat.label} className={stat.classeColonna}>
+            <button
+              type="button"
+              onClick={() => navigate(stat.rotta)}
+              className="group w-full text-left cursor-pointer rounded-xl p-2 -m-2 hover:bg-white/5 transition-colors"
+            >
+              <p className="text-xs uppercase tracking-widest text-[#F6F4F3]/55 group-hover:text-[#F6F4F3]/85 transition-colors flex items-center justify-between">
+                <span>{stat.label}</span>
+                <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[#23967F]">
+                  →
+                </span>
               </p>
-              <p className={`text-3xl font-bold mt-2 ${kpi.colore}`}>
-                {kpi.valore}
+              <p className={`text-4xl font-bold mt-2 ${stat.colore}`}>
+                {stat.valore}
               </p>
-            </CardContent>
-          </Card>
+            </button>
+          </div>
         ))}
       </div>
 
-      {/* 2. Prossime scadenze */}
-      <Card className="bg-[#141918] border border-white/10 rounded-2xl">
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-[#F6F4F3]">
-              Prossime scadenze
-            </h3>
-            <Button
-              size="small"
-              onClick={() => navigate("/scadenze")}
-              className="text-[#23967F]"
-            >
-              Vedi tutte
-            </Button>
-          </div>
+      {/* Prime 3 assegnazioni aperte più vicine alla scadenza */}
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm uppercase tracking-widest text-[#F6F4F3]/70 font-semibold">
+            Prossime 3 assegnazioni in scadenza
+          </h3>
+          <Button
+            size="small"
+            onClick={() => navigate("/scadenze")}
+            className="text-[#23967F] hover:bg-white/5"
+          >
+            Vedi tutte →
+          </Button>
+        </div>
 
-          {prossimeScadenze.length === 0 ? (
-            <p className="text-sm text-[#F6F4F3]/60">
-              Nessun corso in scadenza al momento.
-            </p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {prossimeScadenze.map((item) => (
-                <div
+        {prossimeScadenze.length === 0 ? (
+          <p className="text-sm text-[#F6F4F3]/55 py-4 border-t border-white/10">
+            Nessun corso in scadenza al momento.
+          </p>
+        ) : (
+          <ul className="divide-y divide-white/10 border-t border-white/10">
+            {prossimeScadenze.map((item) => {
+              const giorni = giorniAllaScadenza(item.data_scadenza);
+              const urgente = giorni <= 7;
+
+              return (
+                <li
                   key={item.assegnazione_id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4"
                 >
                   <div>
                     <p className="font-medium text-[#F6F4F3]">{item.titolo}</p>
-                    <p className="text-xs text-[#F6F4F3]/60">
-                      {item.categoria} • Scadenza:{" "}
-                      {new Date(item.data_scadenza).toLocaleDateString("it-IT")}
+                    <p className="text-xs text-[#F6F4F3]/55 mt-0.5">
+                      {item.categoria} • {item.durata_ore} ore
                     </p>
                   </div>
-                  <Chip
-                    label={item.stato}
-                    size="small"
-                    color={item.stato === "Scaduto" ? "error" : "warning"}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
 
-      {/* 3. Azioni rapide */}
-      <div className="flex gap-3">
-        <Button
-          variant="contained"
-          onClick={() => navigate("/miei-corsi")}
-          className="bg-[#23967F] hover:bg-[#1c7c69] rounded-xl"
-        >
-          Vai ai miei corsi
-        </Button>
-        <Button
-          variant="outlined"
-          onClick={() => navigate("/scadenze")}
-          className="border-white/20 text-[#F6F4F3] rounded-xl"
-        >
-          Controlla scadenze
-        </Button>
-      </div>
+                  <div className="flex items-center gap-3">
+                    <div className="text-left sm:text-right">
+                      <p className="text-sm text-[#F6F4F3]">
+                        {new Date(item.data_scadenza).toLocaleDateString("it-IT")}
+                      </p>
+                      <p
+                        className={`text-xs ${
+                          urgente ? "text-amber-400" : "text-[#F6F4F3]/55"
+                        }`}
+                      >
+                        {etichettaGiorni(giorni)}
+                      </p>
+                    </div>
+                    <Chip label={item.stato} size="small" color="warning" />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
