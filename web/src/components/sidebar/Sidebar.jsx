@@ -11,6 +11,7 @@ import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
 
 import { useNavigate } from "react-router-dom";
@@ -30,12 +31,12 @@ function Sidebar() {
 
   return (
     <div className="h-full">
-      <Paper className="w-72 h-full rounded-2xl p-6 flex flex-col bg-[#1B201E] text-[#F6F4F3] border border-white/10">
+      <Paper className="w-72 h-full rounded-2xl p-6 flex flex-col bg-white dark:bg-[#1B201E] text-[#121615] dark:text-[#F6F4F3] border border-black/10 dark:border-white/10">
         <div className="mb-4">
           <h2 className="text-2xl font-serif text-[#23967F] font-bold tracking-wide">
             ACADEMY AZIENDALE
           </h2>
-          <p className="text-xs text-[#F6F4F3]/60 mt-0.5 uppercase tracking-widest">
+          <p className="text-xs text-[#121615]/60 dark:text-[#F6F4F3]/60 mt-0.5 uppercase tracking-widest">
             {ruolo}
           </p>
         </div>
@@ -102,6 +103,13 @@ function Sidebar() {
               </ListItem>
             </>
           )}
+          <ListItem disablePadding>
+            <NavigationButton
+              text="Impostazioni"
+              click="/impostazioni"
+              icon={<SettingsOutlinedIcon fontSize="small" />}
+            />
+          </ListItem>
         </List>
 
         <Button
@@ -109,7 +117,7 @@ function Sidebar() {
           color="error"
           startIcon={<LogoutIcon />}
           onClick={handleLogout}
-          className="mt-auto rounded-xl border-red-400/50 text-red-400 hover:bg-red-500/10"
+          className="mt-auto rounded-xl border-red-500/60 dark:border-red-400/50 text-red-600 dark:text-red-400 hover:bg-red-500/10"
         >
           LOGOUT
         </Button>

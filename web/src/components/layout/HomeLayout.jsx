@@ -19,7 +19,7 @@ function HomeLayout() {
 
   return (
     <>
-      <h2 className="text-3xl font-serif text-[#F6F4F3] font-bold mb-3">
+      <h2 className="text-3xl font-serif text-[#121615] dark:text-[#F6F4F3] font-bold mb-3">
         Benvenuto,{" "}
         <span className="text-[#23967F]">
           {utente?.nome} {utente?.cognome}

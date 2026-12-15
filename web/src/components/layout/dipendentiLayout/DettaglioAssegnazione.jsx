@@ -99,7 +99,7 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
       slotProps={{
         paper: {
           className:
-            "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
+            "bg-white dark:bg-[#1B201E] text-[#121615] dark:text-[#F6F4F3] border border-black/10 dark:border-white/10 rounded-2xl",
         },
       }}
     >
@@ -128,18 +128,26 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
 
         {!caricamento && dettaglio && (
           <>
-            <p className="text-sm text-[#F6F4F3]/85">{dettaglio.descrizione}</p>
-            <div className="grid grid-cols-2 gap-3 text-sm bg-white/5 p-4 rounded-xl border border-white/5">
+            <p className="text-sm text-[#121615]/85 dark:text-[#F6F4F3]/85">
+              {dettaglio.descrizione}
+            </p>
+            <div className="grid grid-cols-2 gap-3 text-sm bg-black/[0.03] dark:bg-white/5 p-4 rounded-xl border border-black/10 dark:border-white/5">
               <div>
-                <p className="text-xs text-[#F6F4F3]/50">Categoria</p>
+                <p className="text-xs text-[#121615]/50 dark:text-[#F6F4F3]/50">
+                  Categoria
+                </p>
                 <p className="font-medium">{dettaglio.categoria}</p>
               </div>
               <div>
-                <p className="text-xs text-[#F6F4F3]/50">Durata prevista</p>
+                <p className="text-xs text-[#121615]/50 dark:text-[#F6F4F3]/50">
+                  Durata prevista
+                </p>
                 <p className="font-medium">{dettaglio.durata_ore} ore</p>
               </div>
               <div>
-                <p className="text-xs text-[#F6F4F3]/50">Data assegnazione</p>
+                <p className="text-xs text-[#121615]/50 dark:text-[#F6F4F3]/50">
+                  Data assegnazione
+                </p>
                 <p className="font-medium">
                   {new Date(dettaglio.data_assegnazione).toLocaleDateString(
                     "it-IT",
@@ -147,7 +155,9 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#F6F4F3]/50">Data scadenza</p>
+                <p className="text-xs text-[#121615]/50 dark:text-[#F6F4F3]/50">
+                  Data scadenza
+                </p>
                 <p className="font-medium">
                   {new Date(dettaglio.data_scadenza).toLocaleDateString(
                     "it-IT",
@@ -156,7 +166,9 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
               </div>
               {dettaglio.data_completamento && (
                 <div className="col-span-2">
-                  <p className="text-xs text-[#F6F4F3]/50">Completato il</p>
+                  <p className="text-xs text-[#121615]/50 dark:text-[#F6F4F3]/50">
+                    Completato il
+                  </p>
                   <p className="font-medium text-[#23967F]">
                     {new Date(dettaglio.data_completamento).toLocaleDateString(
                       "it-IT",
@@ -170,7 +182,10 @@ function DettaglioAssegnazione({ assegnazioneId, onClose, onCompletata }) {
       </DialogContent>
 
       <DialogActions className="px-6 pb-4">
-        <Button onClick={onClose} className="text-[#F6F4F3]/80">
+        <Button
+          onClick={onClose}
+          className="text-[#121615]/80 dark:text-[#F6F4F3]/80"
+        >
           Chiudi
         </Button>
         {dettaglio &&

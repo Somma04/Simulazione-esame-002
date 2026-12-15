@@ -84,19 +84,19 @@ function HomeDipendente() {
       {errore && <Alert severity="error">{errore}</Alert>}
 
       {/* Statistiche inline senza card */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-white/10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-black/10 dark:divide-white/10">
         {[
           {
             label: "Totale assegnazioni",
             valore: totale,
-            colore: "text-[#F6F4F3]",
+            colore: "text-[#121615] dark:text-[#F6F4F3]",
             rotta: "/miei-corsi",
             classeColonna: "lg:pr-6",
           },
           {
             label: "Da completare",
             valore: daCompletare,
-            colore: "text-amber-400",
+            colore: "text-amber-600 dark:text-amber-400",
             rotta: "/scadenze",
             classeColonna: "lg:px-6",
           },
@@ -110,7 +110,7 @@ function HomeDipendente() {
           {
             label: "Scadute",
             valore: scaduti,
-            colore: "text-red-400",
+            colore: "text-red-600 dark:text-red-400",
             rotta: "/scadenze",
             classeColonna: "lg:pl-6",
           },
@@ -119,9 +119,9 @@ function HomeDipendente() {
             <button
               type="button"
               onClick={() => navigate(stat.rotta)}
-              className="group w-full text-left cursor-pointer rounded-xl p-2 -m-2 hover:bg-white/5 transition-colors"
+              className="group w-full text-left cursor-pointer rounded-xl p-2 -m-2 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
             >
-              <p className="text-xs uppercase tracking-widest text-[#F6F4F3]/55 group-hover:text-[#F6F4F3]/85 transition-colors flex items-center justify-between">
+              <p className="text-xs uppercase tracking-widest text-[#121615]/55 dark:text-[#F6F4F3]/55 group-hover:text-[#121615]/85 dark:group-hover:text-[#F6F4F3]/85 transition-colors flex items-center justify-between">
                 <span>{stat.label}</span>
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[#23967F]">
                   →
@@ -138,24 +138,24 @@ function HomeDipendente() {
       {/* Prime 3 assegnazioni aperte più vicine alla scadenza */}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm uppercase tracking-widest text-[#F6F4F3]/70 font-semibold">
+          <h3 className="text-sm uppercase tracking-widest text-[#121615]/70 dark:text-[#F6F4F3]/70 font-semibold">
             Prossime 3 assegnazioni in scadenza
           </h3>
           <Button
             size="small"
             onClick={() => navigate("/scadenze")}
-            className="text-[#23967F] hover:bg-white/5"
+            className="text-[#23967F] hover:bg-black/5 dark:hover:bg-white/5"
           >
             Vedi tutte →
           </Button>
         </div>
 
         {prossimeScadenze.length === 0 ? (
-          <p className="text-sm text-[#F6F4F3]/55 py-4 border-t border-white/10">
+          <p className="text-sm text-[#121615]/55 dark:text-[#F6F4F3]/55 py-4 border-t border-black/10 dark:border-white/10">
             Nessun corso in scadenza al momento.
           </p>
         ) : (
-          <ul className="divide-y divide-white/10 border-t border-white/10">
+          <ul className="divide-y divide-black/10 dark:divide-white/10 border-t border-black/10 dark:border-white/10">
             {prossimeScadenze.map((item) => {
               const giorni = giorniAllaScadenza(item.data_scadenza);
               const urgente = giorni <= 7;
@@ -166,20 +166,24 @@ function HomeDipendente() {
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4"
                 >
                   <div>
-                    <p className="font-medium text-[#F6F4F3]">{item.titolo}</p>
-                    <p className="text-xs text-[#F6F4F3]/55 mt-0.5">
+                    <p className="font-medium text-[#121615] dark:text-[#F6F4F3]">
+                      {item.titolo}
+                    </p>
+                    <p className="text-xs text-[#121615]/55 dark:text-[#F6F4F3]/55 mt-0.5">
                       {item.categoria} • {item.durata_ore} ore
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <div className="text-left sm:text-right">
-                      <p className="text-sm text-[#F6F4F3]">
+                      <p className="text-sm text-[#121615] dark:text-[#F6F4F3]">
                         {new Date(item.data_scadenza).toLocaleDateString("it-IT")}
                       </p>
                       <p
                         className={`text-xs ${
-                          urgente ? "text-amber-400" : "text-[#F6F4F3]/55"
+                          urgente
+                            ? "text-amber-600 dark:text-amber-400"
+                            : "text-[#121615]/55 dark:text-[#F6F4F3]/55"
                         }`}
                       >
                         {etichettaGiorni(giorni)}

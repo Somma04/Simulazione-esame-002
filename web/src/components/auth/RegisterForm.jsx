@@ -98,7 +98,7 @@ function RegisterForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#040404] text-[#F6F4F3] flex flex-col items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-[#F3F5F4] dark:bg-[#040404] text-[#121615] dark:text-[#F6F4F3] flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-md flex flex-col">
         {/* Intestazione Brand */}
         <div className="flex items-center gap-3 mb-6">
@@ -106,10 +106,10 @@ function RegisterForm() {
             <SchoolOutlinedIcon fontSize="small" />
           </div>
           <div>
-            <p className="font-serif font-bold tracking-wide text-lg text-[#F6F4F3] leading-tight">
+            <p className="font-serif font-bold tracking-wide text-lg text-[#121615] dark:text-[#F6F4F3] leading-tight">
               ACADEMY AZIENDALE
             </p>
-            <p className="text-xs text-[#F6F4F3]/55">
+            <p className="text-xs text-[#121615]/55 dark:text-[#F6F4F3]/55">
               Portale formazione interna
             </p>
           </div>
@@ -118,13 +118,13 @@ function RegisterForm() {
         {/* Card form */}
         <Paper
           elevation={0}
-          className="bg-[#121615] text-[#F6F4F3] border border-white/10 rounded-2xl p-7 sm:p-8 shadow-2xl"
+          className="bg-white dark:bg-[#121615] text-[#121615] dark:text-[#F6F4F3] border border-black/10 dark:border-white/10 rounded-2xl p-7 sm:p-8 shadow-2xl"
         >
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#F6F4F3]">
+            <h1 className="text-2xl font-serif font-bold text-[#121615] dark:text-[#F6F4F3]">
               Crea un account
             </h1>
-            <p className="text-sm text-[#F6F4F3]/60 mt-1">
+            <p className="text-sm text-[#121615]/60 dark:text-[#F6F4F3]/60 mt-1">
               Compila i tuoi dati per accedere al gestionale
             </p>
           </div>
@@ -233,10 +233,12 @@ function RegisterForm() {
             </Button>
           </form>
 
-          <Divider className="my-6 border-white/10" />
+          <Divider className="my-6 border-black/10 dark:border-white/10" />
 
           <div className="flex items-center justify-center gap-2 text-sm">
-            <span className="text-[#F6F4F3]/60">Hai già un account?</span>
+            <span className="text-[#121615]/60 dark:text-[#F6F4F3]/60">
+              Hai già un account?
+            </span>
             <Link
               to="/login"
               className="text-[#23967F] font-medium hover:underline"

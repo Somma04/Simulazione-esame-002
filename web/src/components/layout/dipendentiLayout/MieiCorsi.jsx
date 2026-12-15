@@ -130,7 +130,7 @@ function MieiCorsi() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-3xl font-serif font-bold text-[#F6F4F3]">
+      <h2 className="text-3xl font-serif font-bold text-[#121615] dark:text-[#F6F4F3]">
         I MIEI CORSI
       </h2>
       <Divider />
@@ -192,13 +192,13 @@ function MieiCorsi() {
           <CircularProgress />
         </div>
       ) : assegnazioniFiltrate.length === 0 ? (
-        <p className="text-[#F6F4F3]/60 py-6">
+        <p className="text-[#121615]/60 dark:text-[#F6F4F3]/60 py-6">
           Nessun corso trovato con i filtri selezionati.
         </p>
       ) : (
         <TableContainer
           component={Paper}
-          className="bg-[#141918] border border-white/10 rounded-2xl"
+          className="bg-white dark:bg-[#141918] border border-black/10 dark:border-white/10 rounded-2xl"
         >
           <Table size="small">
             <TableHead>

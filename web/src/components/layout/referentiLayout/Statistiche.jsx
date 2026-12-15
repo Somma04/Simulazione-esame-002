@@ -106,7 +106,7 @@ function Statistiche() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-serif font-bold text-[#F6F4F3]">
+        <h2 className="text-3xl font-serif font-bold text-[#121615] dark:text-[#F6F4F3]">
           RIEPILOGO E STATISTICHE
         </h2>
         {(meseSelezionato || catSelezionata || dipSelezionato) && (
@@ -166,19 +166,19 @@ function Statistiche() {
 
       {/* Sintesi complessiva sul periodo filtrato */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
+        <Card className="bg-white dark:bg-[#141918] border border-black/10 dark:border-white/10 rounded-2xl">
           <CardContent>
-            <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
+            <p className="text-xs uppercase tracking-wider text-[#121615]/60 dark:text-[#F6F4F3]/60">
               Corsi assegnati
             </p>
-            <p className="text-3xl font-bold mt-2 text-[#F6F4F3]">
+            <p className="text-3xl font-bold mt-2 text-[#121615] dark:text-[#F6F4F3]">
               {totAssegnati}
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
+        <Card className="bg-white dark:bg-[#141918] border border-black/10 dark:border-white/10 rounded-2xl">
           <CardContent>
-            <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
+            <p className="text-xs uppercase tracking-wider text-[#121615]/60 dark:text-[#F6F4F3]/60">
               Corsi completati
             </p>
             <p className="text-3xl font-bold mt-2 text-[#23967F]">
@@ -186,9 +186,9 @@ function Statistiche() {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-[#141918] border border-white/10 rounded-2xl">
+        <Card className="bg-white dark:bg-[#141918] border border-black/10 dark:border-white/10 rounded-2xl">
           <CardContent>
-            <p className="text-xs uppercase tracking-wider text-[#F6F4F3]/60">
+            <p className="text-xs uppercase tracking-wider text-[#121615]/60 dark:text-[#F6F4F3]/60">
               Tasso completamento
             </p>
             <p className="text-3xl font-bold mt-2 text-[#23967F]">
@@ -203,13 +203,13 @@ function Statistiche() {
           <CircularProgress />
         </div>
       ) : riepilogo.length === 0 ? (
-        <p className="text-sm text-[#F6F4F3]/60 py-6">
+        <p className="text-sm text-[#121615]/60 dark:text-[#F6F4F3]/60 py-6">
           Nessun dato statistico disponibile per i filtri selezionati.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
+        <div className="overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#141918]">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
+            <thead className="border-b border-black/10 dark:border-white/10 text-xs uppercase text-[#121615]/60 dark:text-[#F6F4F3]/60">
               <tr>
                 <th className="px-4 py-3">Mese</th>
                 <th className="px-4 py-3">Categoria</th>
@@ -218,11 +218,11 @@ function Statistiche() {
                 <th className="px-4 py-3 w-56">% Completamento</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-black/5 dark:divide-white/5">
               {riepilogo.map((riga) => (
                 <tr
                   key={`${riga.mese}-${riga.categoria}`}
-                  className="hover:bg-white/5"
+                  className="hover:bg-black/[0.03] dark:hover:bg-white/5"
                 >
                   <td className="px-4 py-3 font-medium">{riga.mese}</td>
                   <td className="px-4 py-3">{riga.categoria}</td>

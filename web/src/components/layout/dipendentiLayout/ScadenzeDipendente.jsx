@@ -74,23 +74,31 @@ function ScadenzeDipendente() {
   const renderCard = (a, isScaduto) => (
     <Card
       key={a.assegnazione_id}
-      className={`bg-[#141918] rounded-2xl border ${
-        isScaduto ? "border-red-500/40" : "border-white/10"
+      className={`bg-white dark:bg-[#141918] rounded-2xl border ${
+        isScaduto
+          ? "border-red-500/40"
+          : "border-black/10 dark:border-white/10"
       }`}
     >
       <CardContent className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h4 className="font-semibold text-[#F6F4F3]">{a.titolo}</h4>
+            <h4 className="font-semibold text-[#121615] dark:text-[#F6F4F3]">
+              {a.titolo}
+            </h4>
             <Chip
               label={a.stato}
               size="small"
               color={isScaduto ? "error" : "warning"}
             />
           </div>
-          <p className="text-xs text-[#F6F4F3]/60 mt-1">
+          <p className="text-xs text-[#121615]/60 dark:text-[#F6F4F3]/60 mt-1">
             {a.categoria} • {a.durata_ore} ore • Scadenza:{" "}
-            <span className={isScaduto ? "text-red-400 font-medium" : ""}>
+            <span
+              className={
+                isScaduto ? "text-red-600 dark:text-red-400 font-medium" : ""
+              }
+            >
               {new Date(a.data_scadenza).toLocaleDateString("it-IT")}
             </span>
           </p>
@@ -119,7 +127,7 @@ function ScadenzeDipendente() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-3xl font-serif font-bold text-[#F6F4F3]">
+      <h2 className="text-3xl font-serif font-bold text-[#121615] dark:text-[#F6F4F3]">
         LE MIE SCADENZE
       </h2>
       <Divider />
@@ -134,22 +142,24 @@ function ScadenzeDipendente() {
       ) : (
         <>
           <div className="flex flex-col gap-3">
-            <h3 className="text-lg font-semibold text-red-400">
+            <h3 className="text-lg font-semibold text-red-600 dark:text-red-400">
               Scaduti ({scaduti.length})
             </h3>
             {scaduti.length === 0 ? (
-              <p className="text-sm text-[#F6F4F3]/60">Nessun corso scaduto.</p>
+              <p className="text-sm text-[#121615]/60 dark:text-[#F6F4F3]/60">
+                Nessun corso scaduto.
+              </p>
             ) : (
               scaduti.map((a) => renderCard(a, true))
             )}
           </div>
 
           <div className="flex flex-col gap-3">
-            <h3 className="text-lg font-semibold text-amber-400">
+            <h3 className="text-lg font-semibold text-amber-600 dark:text-amber-400">
               Da completare ({inCorso.length})
             </h3>
             {inCorso.length === 0 ? (
-              <p className="text-sm text-[#F6F4F3]/60">
+              <p className="text-sm text-[#121615]/60 dark:text-[#F6F4F3]/60">
                 Nessun corso in scadenza.
               </p>
             ) : (

@@ -245,7 +245,7 @@ function CatalogoCorsi() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-serif font-bold text-[#F6F4F3]">
+        <h2 className="text-3xl font-serif font-bold text-[#121615] dark:text-[#F6F4F3]">
           CATALOGO CORSI
         </h2>
         <Button
@@ -297,13 +297,13 @@ function CatalogoCorsi() {
           <CircularProgress />
         </div>
       ) : elencoCorsi.length === 0 ? (
-        <p className="text-sm text-[#F6F4F3]/60 py-6">
+        <p className="text-sm text-[#121615]/60 dark:text-[#F6F4F3]/60 py-6">
           Nessun corso presente per i criteri selezionati.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#141918]">
+        <div className="overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#141918]">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-white/10 text-xs uppercase text-[#F6F4F3]/60">
+            <thead className="border-b border-black/10 dark:border-white/10 text-xs uppercase text-[#121615]/60 dark:text-[#F6F4F3]/60">
               <tr>
                 <th className="px-4 py-3">Titolo e descrizione</th>
                 <th className="px-4 py-3">Categoria</th>
@@ -313,14 +313,17 @@ function CatalogoCorsi() {
                 <th className="px-4 py-3 text-right">Azioni</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-black/5 dark:divide-white/5">
               {elencoCorsi.map((voce) => (
-                <tr key={voce.corso_id} className="hover:bg-white/5">
+                <tr
+                  key={voce.corso_id}
+                  className="hover:bg-black/[0.03] dark:hover:bg-white/5"
+                >
                   <td className="px-4 py-3 max-w-xs">
-                    <p className="font-semibold text-[#F6F4F3]">
+                    <p className="font-semibold text-[#121615] dark:text-[#F6F4F3]">
                       {voce.titolo}
                     </p>
-                    <p className="text-xs text-[#F6F4F3]/60 mt-0.5">
+                    <p className="text-xs text-[#121615]/60 dark:text-[#F6F4F3]/60 mt-0.5">
                       {voce.descrizione}
                     </p>
                   </td>
@@ -389,7 +392,7 @@ function CatalogoCorsi() {
         slotProps={{
           paper: {
             className:
-              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
+              "bg-white dark:bg-[#1B201E] text-[#121615] dark:text-[#F6F4F3] border border-black/10 dark:border-white/10 rounded-2xl",
           },
         }}
       >
@@ -473,7 +476,7 @@ function CatalogoCorsi() {
             <Button
               type="button"
               onClick={() => setFinestraAperta(false)}
-              className="text-[#F6F4F3]/80"
+              className="text-[#121615]/80 dark:text-[#F6F4F3]/80"
             >
               Annulla
             </Button>
@@ -499,7 +502,7 @@ function CatalogoCorsi() {
         slotProps={{
           paper: {
             className:
-              "bg-[#1B201E] text-[#F6F4F3] border border-white/10 rounded-2xl",
+              "bg-white dark:bg-[#1B201E] text-[#121615] dark:text-[#F6F4F3] border border-black/10 dark:border-white/10 rounded-2xl",
           },
         }}
       >
@@ -511,14 +514,14 @@ function CatalogoCorsi() {
         </DialogTitle>
         <Divider />
         <DialogContent className="flex flex-col gap-2 pt-4">
-          <p className="text-sm text-[#F6F4F3]">
+          <p className="text-sm text-[#121615] dark:text-[#F6F4F3]">
             Sei sicuro di voler eliminare il corso{" "}
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-[#121615] dark:text-white">
               &ldquo;{corsoDaEliminare?.titolo}&rdquo;
             </span>
             ?
           </p>
-          <p className="text-xs text-[#F6F4F3]/60">
+          <p className="text-xs text-[#121615]/60 dark:text-[#F6F4F3]/60">
             L&apos;operazione è definitiva ed è consentita solo se il corso non
             ha assegnazioni collegate.
           </p>
@@ -528,7 +531,7 @@ function CatalogoCorsi() {
             type="button"
             disabled={eliminazioneInCorso}
             onClick={() => setCorsoDaEliminare(null)}
-            className="text-[#F6F4F3]/80 rounded-xl"
+            className="text-[#121615]/80 dark:text-[#F6F4F3]/80 rounded-xl"
           >
             Annulla
           </Button>

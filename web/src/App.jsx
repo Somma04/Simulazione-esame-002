@@ -10,6 +10,7 @@ import CatalogoCorsi from "./components/layout/referentiLayout/CatalogoCorsi";
 import GestioneAssegnazioni from "./components/layout/referentiLayout/GestioneAssegnazioni";
 import ElencoDipendenti from "./components/layout/referentiLayout/ElencoDipendenti";
 import Statistiche from "./components/layout/referentiLayout/Statistiche";
+import Impostazioni from "./components/layout/referentiLayout/Impostazioni";
 
 function App() {
   return (
@@ -77,6 +78,7 @@ function App() {
             </RottaProtetta>
           }
         />
+        <Route path="/impostazioni" element={<Impostazioni />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
